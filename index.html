@@ -73,7 +73,7 @@
             border: 1px solid rgba(212, 175, 55, 0.35);
             box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.1) inset;
             width: 100%;
-            max-width: 620px;
+            max-width: 720px;
             padding: 2rem 2rem 2.5rem;
             transition: all 0.3s ease;
         }
@@ -221,10 +221,18 @@
         .breakdown-item {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 8px;
+            align-items: center;
+            margin-bottom: 12px;
             font-size: 0.8rem;
             color: #bcbce6;
             font-family: monospace;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .breakdown-item span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .breakdown-item span:last-child {
             font-weight: 600;
@@ -241,27 +249,25 @@
             font-size: 0.85rem;
         }
 
-        .benefit-badge {
-            background: linear-gradient(135deg, #d4af37, #b8941e);
-            color: #121212;
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-left: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .exclusive-badge {
+        /* Botões pequenos de percentual */
+        .percent-badge {
             background: rgba(212, 175, 55, 0.2);
             border: 1px solid #d4af37;
-            color: #d4af37;
+            border-radius: 20px;
+            padding: 2px 8px;
             font-size: 0.6rem;
             font-weight: 600;
-            padding: 2px 8px;
+            color: #d4af37;
+            display: inline-block;
+            margin-left: 6px;
+            cursor: default;
+        }
+        .mkt-badge {
+            background: rgba(212, 175, 55, 0.15);
             border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 0.6rem;
+            color: #d4af37;
             display: inline-block;
             margin-left: 8px;
         }
@@ -306,6 +312,7 @@
             position: relative;
             overflow: hidden;
             transition: all 0.2s;
+            margin-bottom: 0;
         }
         .result-box::before {
             content: "";
@@ -343,6 +350,7 @@
             padding-top: 0.8rem;
             font-family: monospace;
             line-height: 1.5;
+            text-align: left;
         }
 
         .inner-breakdown {
@@ -351,6 +359,99 @@
             border-radius: 0.8rem;
             padding: 0.8rem;
             text-align: left;
+        }
+
+        .payment-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .payment-title {
+            font-size: 0.7rem;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .payment-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .payment-card {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 0.8rem;
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #2a2a3a;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .payment-card.selected {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+        .payment-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+        .payment-logo {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .payment-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .payment-detail {
+            font-size: 0.65rem;
+            color: #aaa;
+            margin-top: 4px;
+        }
+        .payment-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin-top: 8px;
+        }
+        .payment-note {
+            font-size: 0.6rem;
+            color: #888;
+            text-align: center;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .pdf-button {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37, #b8941e);
+            border: none;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #121212;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter', monospace;
+        }
+        .pdf-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
         }
 
         @keyframes pulse-gold {
@@ -367,15 +468,18 @@
             .result-value { font-size: 1.8rem; }
             h2 { font-size: 1.4rem; }
             .honorarios-grid { flex-direction: column; gap: 0.5rem; }
+            .payment-options { flex-direction: column; }
+            .breakdown-item { flex-direction: column; align-items: flex-start; }
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
     <div class="glow-orb"></div>
     <div class="glow-orb-2"></div>
 
-    <div class="calculator">
+    <div class="calculator" id="proposalContent">
         <div class="tech-header">
             <div class="badge">⟡ NEXUS 360 INTELLIGENCE ⟡</div>
             <h2>MÉTODO 360</h2>
@@ -385,7 +489,7 @@
         <div class="input-label"><i>🏦</i> <span>VALOR TOTAL DO IMÓVEL (R$)</span></div>
         <input type="number" id="valorImovel" class="neon-input" placeholder="ex: 360.000" value="500000" min="10000">
 
-        <!-- Painel de Honorários (8% e 6%) -->
+        <!-- HONORÁRIOS -->
         <div class="info-panel" id="panelHonorarios" style="display: none;">
             <h3>🏆 HONORÁRIOS DE PERFORMANCE</h3>
             <div class="honorarios-grid">
@@ -402,23 +506,23 @@
             </div>
         </div>
 
-        <!-- Painel de Custo 100% da Operação -->
+        <!-- CUSTO 100% DA OPERAÇÃO -->
         <div class="info-panel" id="panelCusto100" style="display: none;">
             <h3>📊 CUSTO TOTAL DA OPERAÇÃO (100%)</h3>
             <div class="breakdown-item">
-                <span>Jurídico (0,5% do Imóvel):</span>
+                <span>Jurídico <span class="percent-badge">0,5%</span></span>
                 <span id="valJuridico100">R$ 0,00</span>
             </div>
             <div class="breakdown-item">
-                <span>Laudo Técnico (0,2% do Imóvel):</span>
+                <span>Laudo Técnico <span class="percent-badge">0,2%</span></span>
                 <span id="valLaudo100">R$ 0,00</span>
             </div>
             <div class="breakdown-item">
-                <span>Marketing (LP Premium):</span>
-                <span>R$ 2.800,00</span>
+                <span>Marketing <span class="percent-badge">Conteúdo + LP + Tráfego</span></span>
+                <span id="valMktBase100">R$ 0,00</span>
             </div>
             <div class="breakdown-item">
-                <span>Comercial:</span>
+                <span>Comercial <span class="percent-badge">Fixo</span></span>
                 <span>R$ 1.500,00</span>
             </div>
             <div class="breakdown-total">
@@ -427,11 +531,12 @@
             </div>
         </div>
 
+        <!-- MODELOS DE CONTRATAÇÃO -->
         <div class="input-label"><i>🎯</i> <span>MODELO DE CONTRATAÇÃO</span></div>
         <select id="pacote" class="neon-input">
-            <option value="retainer">1. Retainer Fee (Exclusividade + 50% OFF em Jurídico e Laudo)</option>
-            <option value="dossie">2. Dossiê (Sem Exclusividade - Inclui LP Premium)</option>
-            <option value="marketing">3. Marketing Somente (Subsidiado 50%)</option>
+            <option value="retainer">1. Retainer Fee (Exclusividade + 50% OFF)</option>
+            <option value="dossie">2. Dossiê Blindado (Sem Exclusividade)</option>
+            <option value="marketing">3. Pacote de Marketing (Captação + LP + Tráfego)</option>
             <option value="tradicional">4. Venda Tradicional (Zerado)</option>
         </select>
 
@@ -445,26 +550,50 @@
             <div class="result-value" id="resultadoFinal">R$ 0,00</div>
             
             <div id="breakdownFinal" class="inner-breakdown" style="display: none;">
-                <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Jurídico (0,5%):</span>
+                <div class="breakdown-item">
+                    <span>Jurídico <span class="percent-badge" id="juridicoBadge">0,5%</span></span>
                     <span id="valJuridicoFinal">R$ 0,00</span>
                 </div>
-                <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Laudo Técnico (0,2%):</span>
+                <div class="breakdown-item">
+                    <span>Laudo Técnico <span class="percent-badge" id="laudoBadge">0,2%</span></span>
                     <span id="valLaudoFinal">R$ 0,00</span>
                 </div>
-                <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Marketing (LP Premium):</span>
+                <div class="breakdown-item">
+                    <span>Marketing <span class="mkt-badge" id="mktBadge"></span></span>
                     <span id="valMktFinal">R$ 0,00</span>
                 </div>
-                <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Comercial:</span>
+                <div class="breakdown-item">
+                    <span>Comercial <span class="percent-badge" id="comercialBadge">Fixo</span></span>
                     <span id="valComFinal">R$ 0,00</span>
                 </div>
             </div>
 
             <span class="result-note" id="notaResultado">Insira o valor do imóvel para simular.</span>
         </div>
+
+        <!-- CONDIÇÕES DE PAGAMENTO -->
+        <div class="payment-section" id="paymentSection" style="display: none;">
+            <div class="payment-title">💳 CONDIÇÕES DE PAGAMENTO</div>
+            <div class="payment-options">
+                <div class="payment-card" data-payment="pix">
+                    <div class="payment-logo">💚</div>
+                    <div class="payment-name">PIX</div>
+                    <div class="payment-detail">À vista com 5% OFF</div>
+                    <div class="payment-value" id="pixValue">R$ 0,00</div>
+                </div>
+                <div class="payment-card" data-payment="card">
+                    <div class="payment-logo">💳</div>
+                    <div class="payment-name">CARTÃO DE CRÉDITO</div>
+                    <div class="payment-detail">Até 10x sem juros</div>
+                    <div class="payment-value" id="cardValue">R$ 0,00</div>
+                </div>
+            </div>
+            <div class="payment-note">*O valor investido será 100% dedutível do valor líquido recebido na venda do imóvel</div>
+        </div>
+
+        <button class="pdf-button" id="exportPDF">
+            📄 EXPORTAR PROPOSTA EM PDF
+        </button>
         <div style="margin-top: 1rem; text-align: center; font-size: 0.6rem; opacity: 0.5;">
             <span>🔒 simulação paramétrica · inteligência de mercado</span>
         </div>
@@ -479,12 +608,14 @@
         const panelCusto100 = document.getElementById('panelCusto100');
         const breakdownFinal = document.getElementById('breakdownFinal');
         const boxParceiro = document.getElementById('boxParceiro');
+        const paymentSection = document.getElementById('paymentSection');
 
         const elComissao8 = document.getElementById('valComissao8');
         const elComissao6 = document.getElementById('valComissao6');
         
         const elJuridico100 = document.getElementById('valJuridico100');
         const elLaudo100 = document.getElementById('valLaudo100');
+        const elMktBase100 = document.getElementById('valMktBase100');
         const elTotal100 = document.getElementById('valTotal100');
 
         const elJuridicoFinal = document.getElementById('valJuridicoFinal');
@@ -493,6 +624,10 @@
         const elComFinal = document.getElementById('valComFinal');
         const divResultado = document.getElementById('resultadoFinal');
         const notaResultado = document.getElementById('notaResultado');
+        
+        const mktBadge = document.getElementById('mktBadge');
+        const pixValue = document.getElementById('pixValue');
+        const cardValue = document.getElementById('cardValue');
 
         function formatCurrency(value) {
             return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -506,15 +641,46 @@
             }
         }
 
+        function updateMarketingBadge(pacote) {
+            if (pacote === 'retainer') {
+                mktBadge.innerHTML = '50% OFF • Captação + Leads + LP Premium + Tráfego Pago';
+                mktBadge.style.background = 'rgba(212, 175, 55, 0.25)';
+            } else if (pacote === 'dossie') {
+                mktBadge.innerHTML = 'Captação + LP Premium (sem Tráfego)';
+                mktBadge.style.background = 'rgba(212, 175, 55, 0.15)';
+            } else if (pacote === 'marketing') {
+                mktBadge.innerHTML = '50% OFF • Captação + Leads + LP Premium + Tráfego Pago';
+                mktBadge.style.background = 'rgba(212, 175, 55, 0.25)';
+            } else {
+                mktBadge.innerHTML = 'Zerado';
+                mktBadge.style.background = 'rgba(100, 100, 100, 0.15)';
+            }
+        }
+
+        function updatePaymentOptions(investimento) {
+            if (investimento > 0) {
+                paymentSection.style.display = 'block';
+                const pixWithDiscount = investimento * 0.95;
+                const parcelValue = investimento / 10;
+                pixValue.innerText = formatCurrency(pixWithDiscount);
+                cardValue.innerText = formatCurrency(parcelValue) + ' / mês';
+            } else {
+                paymentSection.style.display = 'none';
+            }
+        }
+
         function calcular() {
             const valorImovel = parseFloat(inputValor.value) || 0;
             const pacote = selectPacote.value;
             const semInvestimento = checkSemInvestimento.checked;
 
+            updateMarketingBadge(pacote);
+
             if (valorImovel === 0 || isNaN(valorImovel)) {
                 panelHonorarios.style.display = 'none';
                 panelCusto100.style.display = 'none';
                 breakdownFinal.style.display = 'none';
+                paymentSection.style.display = 'none';
                 divResultado.innerText = "R$ 0,00";
                 divResultado.style.background = "none";
                 divResultado.style.webkitBackgroundClip = "unset";
@@ -523,65 +689,66 @@
                 return;
             }
 
-            // Honorários (8% e 6%)
+            // Honorários
             const comissao8 = valorImovel * 0.08;
             const comissao6 = valorImovel * 0.06;
-            
             panelHonorarios.style.display = 'block';
             elComissao8.innerText = formatCurrency(comissao8);
             elComissao6.innerText = formatCurrency(comissao6);
 
-            // Base 100% - ATUALIZADA: Marketing agora é R$ 2.800
-            const baseJuridico = valorImovel * 0.005;   // 0.5%
-            const baseLaudo = valorImovel * 0.002;       // 0.2%
-            const baseMkt = 2800;                        // LP Premium
+            // Base 100%
+            const baseJuridico = valorImovel * 0.005;
+            const baseLaudo = valorImovel * 0.002;
             const baseComercial = 1500;
-            const custoTotal100 = baseJuridico + baseLaudo + baseMkt + baseComercial;
+            
+            let baseMkt = 0;
+            if (pacote === 'retainer') baseMkt = 5800;
+            else if (pacote === 'dossie') baseMkt = 2800;
+            else if (pacote === 'marketing') baseMkt = 5800;
+            else baseMkt = 0;
 
+            const custoTotal100 = baseJuridico + baseLaudo + baseMkt + baseComercial;
             panelCusto100.style.display = 'block';
             elJuridico100.innerText = formatCurrency(baseJuridico);
             elLaudo100.innerText = formatCurrency(baseLaudo);
+            elMktBase100.innerText = formatCurrency(baseMkt);
             elTotal100.innerText = formatCurrency(custoTotal100);
 
-            // Aplicação das regras por pacote
-            let finalJuridico = 0;
-            let finalLaudo = 0;
-            let finalMkt = 0;
-            let finalCom = 0;
+            // Aplicação dos descontos
+            let finalJuridico = 0, finalLaudo = 0, finalMkt = 0, finalCom = 0;
             let notaAdicional = "";
 
             if (pacote === 'retainer') {
-                // RETAINER: 50% de desconto em Jurídico e Laudo + 50% em Mkt e Com
                 finalJuridico = baseJuridico * 0.5;
                 finalLaudo = baseLaudo * 0.5;
                 finalMkt = baseMkt * 0.5;
                 finalCom = baseComercial * 0.5;
-                notaAdicional = "🔹 <strong style='color:#d4af37'>EXCLUSIVIDADE GARANTIDA</strong> + <strong style='color:#d4af37'>50% OFF</strong> em Jurídico, Laudo, Marketing e Comercial!";
+                notaAdicional = `🔹 <strong style='color:#d4af37'>EXCLUSIVIDADE GARANTIDA</strong> + <strong style='color:#d4af37'>50% OFF</strong> em todos os serviços!`;
             } else if (pacote === 'dossie') {
-                // DOSSIÊ: Jurídico (0,5%) + Laudo (0,2%) + Marketing (R$ 2.800) - SEM Comercial
                 finalJuridico = baseJuridico;
                 finalLaudo = baseLaudo;
-                finalMkt = baseMkt;     // R$ 2.800
+                finalMkt = baseMkt;
                 finalCom = 0;
-                notaAdicional = "📄 <strong>Dossiê Blindado Completo</strong><br>• Contrato Jurídico (0,5% do valor)<br>• Laudo Técnico (0,2% do valor)<br>• Landing Page Premium (R$ 2.800)<br>📋 Sem exclusividade - Você recebe o material e pode comercializar por conta própria.";
+                notaAdicional = `📄 <strong>DOSSIÊ BLINDADO</strong><br>• Contrato Jurídico (0,5%)<br>• Laudo Técnico (0,2%)<br>• Landing Page Premium (R$ 2.800)<br>📋 Sem exclusividade`;
             } else if (pacote === 'marketing') {
                 finalJuridico = 0;
                 finalLaudo = 0;
                 finalMkt = baseMkt * 0.5;
                 finalCom = baseComercial * 0.5;
-                notaAdicional = "🚀 Foco exclusivo em liquidez digital. Subsídio de 50% em Marketing e Comercial.";
+                notaAdicional = `🚀 <strong>PACOTE DE MARKETING</strong><br>• Captação de Leads<br>• Landing Page Premium<br>• Tráfego Pago (Google/Meta)<br>💎 Subsídio de 50%`;
             } else if (pacote === 'tradicional') {
                 finalJuridico = 0;
                 finalLaudo = 0;
                 finalMkt = 0;
                 finalCom = 0;
-                notaAdicional = "📋 Você assume diretamente a comercialização do imóvel sem nosso suporte operacional.";
+                notaAdicional = `📋 <strong>VENDA TRADICIONAL</strong><br>Você assume diretamente a comercialização do imóvel sem nosso suporte operacional.`;
             }
 
             const investimentoFinal = finalJuridico + finalLaudo + finalMkt + finalCom;
 
             if (semInvestimento) {
                 breakdownFinal.style.display = 'none';
+                paymentSection.style.display = 'none';
                 divResultado.innerText = "R$ 0,00";
                 divResultado.style.background = "none";
                 divResultado.style.webkitBackgroundClip = "unset";
@@ -589,9 +756,10 @@
                 divResultado.style.textShadow = "none";
                 divResultado.parentElement.style.borderColor = "#555";
                 boxParceiro.style.borderLeftColor = "#d4af37";
-                notaResultado.innerHTML = "✨ <strong>MODO PARCEIRO ATIVADO</strong>: Você não paga o custo inicial de estruturação. Assumimos a operação mediante honorários de performance (8% até 45 dias / 6% após 45 dias).";
+                notaResultado.innerHTML = "✨ <strong>MODO PARCEIRO ATIVADO</strong><br><br>Você não paga o custo inicial de estruturação. Assumimos a operação mediante honorários de performance:<br>• <strong style='color:#d4af37'>8%</strong> sobre o valor da venda em até 45 dias<br>• <strong style='color:#d4af37'>6%</strong> sobre o valor da venda após 45 dias";
             } else {
                 breakdownFinal.style.display = 'block';
+                updatePaymentOptions(investimentoFinal);
                 divResultado.style.background = "linear-gradient(135deg, #ffffff, #d4af37)";
                 divResultado.style.webkitBackgroundClip = "text";
                 divResultado.style.color = "transparent";
@@ -605,18 +773,21 @@
                 elComFinal.innerText = formatCurrency(finalCom);
                 
                 divResultado.innerText = formatCurrency(investimentoFinal);
-
-                if (pacote === 'retainer') {
-                    notaResultado.innerHTML = `🔹 <strong style='color:#d4af37'>RETAINER FEE - GESTÃO EXCLUSIVA</strong><br>${notaAdicional}<br>💎 <strong>Benefício:</strong> Jurídico, Laudo, Marketing e Comercial com 50% de desconto. Valor dedutível da comissão final.`;
-                } else if (pacote === 'dossie') {
-                    notaResultado.innerHTML = `📄 <strong>DOSSIÊ BLINDADO</strong><br>${notaAdicional}<br>📋 <strong>Total do Investimento:</strong> ${formatCurrency(investimentoFinal)}`;
-                } else if (pacote === 'marketing') {
-                    notaResultado.innerHTML = `🚀 <strong>PACOTE DE LIQUIDEZ</strong><br>${notaAdicional}<br>📈 Inclui: Gestão de Tráfego + Landing Page Premium.`;
-                } else if (pacote === 'tradicional') {
-                    notaResultado.innerHTML = `📋 <strong>VENDA TRADICIONAL</strong><br>${notaAdicional}<br>⚡ Sem custos de estruturação.`;
-                }
+                notaResultado.innerHTML = `${notaAdicional}<br><br>📊 <strong>TOTAL DO INVESTIMENTO:</strong> ${formatCurrency(investimentoFinal)}<br><br>💡 <strong>Benefício:</strong> Valor 100% dedutível da comissão final na venda do imóvel.`;
             }
         }
+
+        document.getElementById('exportPDF').addEventListener('click', function() {
+            const element = document.getElementById('proposalContent');
+            const opt = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: `Proposta_Metodo360_${new Date().toISOString().slice(0,19)}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, backgroundColor: '#121212' },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        });
 
         function handleChange() {
             calcular();
