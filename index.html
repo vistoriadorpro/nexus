@@ -466,14 +466,19 @@
                 box-shadow: none;
                 border: 1px solid #ccc;
                 backdrop-filter: none;
+                padding: 20px;
             }
-            .pdf-button, .glow-orb, .glow-orb-2, body::before {
+            .pdf-button, .glow-orb, .glow-orb-2, body::before, .neon-input, select, .checkbox-group, .input-label:first-of-type {
                 display: none !important;
             }
             .result-value {
                 color: #d4af37 !important;
                 background: none !important;
                 -webkit-background-clip: unset !important;
+            }
+            .info-panel, .result-box, .payment-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
 
@@ -800,40 +805,25 @@
             }
         }
 
-        // Exportar PDF - Versão corrigida
+        // Exportar PDF - Versão corrigida com window.print como fallback
         document.getElementById('exportPDF').addEventListener('click', function() {
-            const element = document.getElementById('proposalContent');
-            
-            // Opções para o PDF
-            const opt = {
-                margin: [0.5, 0.5, 0.5, 0.5],
-                filename: `Proposta_Metodo360_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { 
-                    scale: 2, 
-                    backgroundColor: '#121212',
-                    logging: false,
-                    useCORS: true
-                },
-                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-            };
-            
-            // Mostrar loading
-            const btn = document.getElementById('exportPDF');
+            const btn = this;
             const originalText = btn.innerHTML;
             btn.innerHTML = '⏳ GERANDO PDF...';
             btn.disabled = true;
             
-            // Gerar PDF
-            html2pdf().set(opt).from(element).save().then(() => {
+            // Usar window.print como método mais confiável
+            try {
+                window.print();
+            } catch(e) {
+                console.error('Erro:', e);
+                alert('Clique em "Salvar como PDF" na janela de impressão que irá abrir.');
+            }
+            
+            setTimeout(() => {
                 btn.innerHTML = originalText;
                 btn.disabled = false;
-            }).catch((error) => {
-                console.error('Erro ao gerar PDF:', error);
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                alert('Erro ao gerar PDF. Tente novamente.');
-            });
+            }, 1000);
         });
 
         function handleChange() {
