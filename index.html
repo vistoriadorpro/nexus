@@ -342,6 +342,7 @@
             border-top: 1px dashed rgba(212, 175, 55, 0.3);
             padding-top: 0.8rem;
             font-family: monospace;
+            line-height: 1.5;
         }
 
         .inner-breakdown {
@@ -413,8 +414,8 @@
                 <span id="valLaudo100">R$ 0,00</span>
             </div>
             <div class="breakdown-item">
-                <span>Marketing:</span>
-                <span>R$ 5.800,00</span>
+                <span>Marketing (LP Premium):</span>
+                <span>R$ 2.800,00</span>
             </div>
             <div class="breakdown-item">
                 <span>Comercial:</span>
@@ -429,7 +430,7 @@
         <div class="input-label"><i>🎯</i> <span>MODELO DE CONTRATAÇÃO</span></div>
         <select id="pacote" class="neon-input">
             <option value="retainer">1. Retainer Fee (Exclusividade + 50% OFF em Jurídico e Laudo)</option>
-            <option value="dossie">2. Dossiê (Sem Exclusividade)</option>
+            <option value="dossie">2. Dossiê (Sem Exclusividade - Inclui LP Premium)</option>
             <option value="marketing">3. Marketing Somente (Subsidiado 50%)</option>
             <option value="tradicional">4. Venda Tradicional (Zerado)</option>
         </select>
@@ -445,15 +446,15 @@
             
             <div id="breakdownFinal" class="inner-breakdown" style="display: none;">
                 <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Jurídico:</span>
+                    <span>Jurídico (0,5%):</span>
                     <span id="valJuridicoFinal">R$ 0,00</span>
                 </div>
                 <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Laudo Técnico:</span>
+                    <span>Laudo Técnico (0,2%):</span>
                     <span id="valLaudoFinal">R$ 0,00</span>
                 </div>
                 <div class="breakdown-item" style="font-size: 0.7rem;">
-                    <span>Marketing:</span>
+                    <span>Marketing (LP Premium):</span>
                     <span id="valMktFinal">R$ 0,00</span>
                 </div>
                 <div class="breakdown-item" style="font-size: 0.7rem;">
@@ -530,10 +531,10 @@
             elComissao8.innerText = formatCurrency(comissao8);
             elComissao6.innerText = formatCurrency(comissao6);
 
-            // Base 100%
-            const baseJuridico = valorImovel * 0.005;
-            const baseLaudo = valorImovel * 0.002;
-            const baseMkt = 5800;
+            // Base 100% - ATUALIZADA: Marketing agora é R$ 2.800
+            const baseJuridico = valorImovel * 0.005;   // 0.5%
+            const baseLaudo = valorImovel * 0.002;       // 0.2%
+            const baseMkt = 2800;                        // LP Premium
             const baseComercial = 1500;
             const custoTotal100 = baseJuridico + baseLaudo + baseMkt + baseComercial;
 
@@ -555,13 +556,14 @@
                 finalLaudo = baseLaudo * 0.5;
                 finalMkt = baseMkt * 0.5;
                 finalCom = baseComercial * 0.5;
-                notaAdicional = "🔹 <strong style='color:#d4af37'>EXCLUSIVIDADE GARANTIDA</strong> + <strong style='color:#d4af37'>50% OFF</strong> em Jurídico e Laudo Técnico!";
+                notaAdicional = "🔹 <strong style='color:#d4af37'>EXCLUSIVIDADE GARANTIDA</strong> + <strong style='color:#d4af37'>50% OFF</strong> em Jurídico, Laudo, Marketing e Comercial!";
             } else if (pacote === 'dossie') {
+                // DOSSIÊ: Jurídico (0,5%) + Laudo (0,2%) + Marketing (R$ 2.800) - SEM Comercial
                 finalJuridico = baseJuridico;
                 finalLaudo = baseLaudo;
-                finalMkt = 0;
+                finalMkt = baseMkt;     // R$ 2.800
                 finalCom = 0;
-                notaAdicional = "📄 Sem exclusividade. Você recebe o material completo e pode comercializar por conta própria.";
+                notaAdicional = "📄 <strong>Dossiê Blindado Completo</strong><br>• Contrato Jurídico (0,5% do valor)<br>• Laudo Técnico (0,2% do valor)<br>• Landing Page Premium (R$ 2.800)<br>📋 Sem exclusividade - Você recebe o material e pode comercializar por conta própria.";
             } else if (pacote === 'marketing') {
                 finalJuridico = 0;
                 finalLaudo = 0;
@@ -605,9 +607,9 @@
                 divResultado.innerText = formatCurrency(investimentoFinal);
 
                 if (pacote === 'retainer') {
-                    notaResultado.innerHTML = `🔹 <strong style='color:#d4af37'>RETAINER FEE - GESTÃO EXCLUSIVA</strong><br>${notaAdicional}<br>💎 <strong>Benefício:</strong> Jurídico e Laudo com 50% de desconto + Subsídio de 50% em Marketing e Comercial. Valor dedutível da comissão final.`;
+                    notaResultado.innerHTML = `🔹 <strong style='color:#d4af37'>RETAINER FEE - GESTÃO EXCLUSIVA</strong><br>${notaAdicional}<br>💎 <strong>Benefício:</strong> Jurídico, Laudo, Marketing e Comercial com 50% de desconto. Valor dedutível da comissão final.`;
                 } else if (pacote === 'dossie') {
-                    notaResultado.innerHTML = `📄 <strong>DOSSIÊ BLINDADO</strong><br>${notaAdicional}<br>📋 Inclui: Contrato Jurídico (0,5%) + Laudo Técnico (0,2%).`;
+                    notaResultado.innerHTML = `📄 <strong>DOSSIÊ BLINDADO</strong><br>${notaAdicional}<br>📋 <strong>Total do Investimento:</strong> ${formatCurrency(investimentoFinal)}`;
                 } else if (pacote === 'marketing') {
                     notaResultado.innerHTML = `🚀 <strong>PACOTE DE LIQUIDEZ</strong><br>${notaAdicional}<br>📈 Inclui: Gestão de Tráfego + Landing Page Premium.`;
                 } else if (pacote === 'tradicional') {
