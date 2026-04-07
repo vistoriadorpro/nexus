@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Nexus 360 | Método 360 - Simulador High-Tech</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at 30% 10%, #0a0a0f, #010101);
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+            background-size: 35px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb {
+            position: fixed;
+            width: 70vw;
+            height: 70vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
+            top: -30vh;
+            right: -20vw;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb-2 {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(0, 180, 255, 0.06), transparent 70%);
+            bottom: -20vh;
+            left: -20vw;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .calculator {
+            position: relative;
+            z-index: 2;
+            background: rgba(18, 18, 26, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.1) inset;
+            width: 100%;
+            max-width: 620px;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .calculator:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .tech-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            font-weight: 500;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF 25%, #d4af37 75%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .sub {
+            font-size: 0.7rem;
+            color: #a0a0cc;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #c0c0e6;
+        }
+
+        .input-label i {
+            font-size: 1rem;
+            filter: drop-shadow(0 0 2px #d4af37);
+        }
+
+        .neon-input {
+            width: 100%;
+            background: rgba(8, 8, 14, 0.85);
+            border: 1.5px solid #2a2a3a;
+            border-radius: 1rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            color: #fff;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            outline: none;
+            font-family: 'Inter', monospace;
+        }
+
+        .neon-input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+            background: rgba(12, 12, 22, 0.95);
+        }
+
+        select.neon-input {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 1.2rem;
+        }
+
+        .info-panel {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.2s;
+        }
+        .info-panel h3 {
+            font-size: 0.7rem;
+            color: #d4af37;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+        .honorarios-grid {
+            display: flex;
+            gap: 1rem;
+        }
+        .honorarios-box {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 0.8rem;
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #2a2a3a;
+            transition: all 0.2s;
+        }
+        .honorarios-box.destaque {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .honorarios-box span {
+            font-size: 0.65rem;
+            color: #aaa;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .honorarios-box strong {
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 700;
+        }
+        .honorarios-box.destaque strong {
+            color: #d4af37;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: #bcbce6;
+            font-family: monospace;
+        }
+        .breakdown-item span:last-child {
+            font-weight: 600;
+            color: #fff;
+        }
+        .breakdown-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            font-weight: 700;
+            color: #d4af37;
+            font-size: 0.85rem;
+        }
+
+        .benefit-badge {
+            background: linear-gradient(135deg, #d4af37, #b8941e);
+            color: #121212;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exclusive-badge {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            font-size: 0.6rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: rgba(20, 20, 32, 0.7);
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid #555;
+            backdrop-filter: blur(4px);
+            transition: all 0.25s;
+        }
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #d4af37;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #ddd;
+            cursor: pointer;
+        }
+        .checkbox-group label b {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .result-box {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            border: 1px solid #d4af37;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .result-box::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent);
+            pointer-events: none;
+        }
+        .result-title {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #b0b0e0;
+            margin-bottom: 0.6rem;
+        }
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+            letter-spacing: -1px;
+        }
+        .result-note {
+            font-size: 0.7rem;
+            color: #99aacc;
+            margin-top: 1rem;
+            display: block;
+            border-top: 1px dashed rgba(212, 175, 55, 0.3);
+            padding-top: 0.8rem;
+            font-family: monospace;
+        }
+
+        .inner-breakdown {
+            margin-top: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 0.8rem;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        @keyframes pulse-gold {
+            0% { text-shadow: 0 0 0px rgba(212, 175, 55, 0);}
+            100% { text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);}
+        }
+        .result-value {
+            animation: pulse-gold 1.8s infinite alternate;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .calculator { padding: 1.5rem; }
+            .result-value { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            .honorarios-grid { flex-direction: column; gap: 0.5rem; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-orb"></div>
+    <div class="glow-orb-2"></div>
+
+    <div class="calculator">
+        <div class="tech-header">
+            <div class="badge">⟡ NEXUS 360 INTELLIGENCE ⟡</div>
+            <h2>MÉTODO 360</h2>
+            <div class="sub">high-performance real estate engine</div>
+        </div>
+
+        <div class="input-label"><i>🏦</i> <span>VALOR TOTAL DO IMÓVEL (R$)</span></div>
+        <input type="number" id="valorImovel" class="neon-input" placeholder="ex: 360.000" value="500000" min="10000">
+
+        <!-- Painel de Honorários (8% e 6%) -->
+        <div class="info-panel" id="panelHonorarios" style="display: none;">
+            <h3>🏆 HONORÁRIOS DE PERFORMANCE</h3>
+            <div class="honorarios-grid">
+                <div class="honorarios-box destaque">
+                    <span>⚡ Venda em até 45 dias</span>
+                    <strong id="valComissao8">R$ 0,00</strong>
+                    <span style="font-size: 0.6rem; margin-top: 4px;">8% sobre o valor</span>
+                </div>
+                <div class="honorarios-box">
+                    <span>📅 Venda após 45 dias</span>
+                    <strong id="valComissao6">R$ 0,00</strong>
+                    <span style="font-size: 0.6rem; margin-top: 4px;">6% sobre o valor</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel de Custo 100% da Operação -->
+        <div class="info-panel" id="panelCusto100" style="display: none;">
+            <h3>📊 CUSTO TOTAL DA OPERAÇÃO (100%)</h3>
+            <div class="breakdown-item">
+                <span>Jurídico (0,5% do Imóvel):</span>
+                <span id="valJuridico100">R$ 0,00</span>
+            </div>
+            <div class="breakdown-item">
+                <span>Laudo Técnico (0,2% do Imóvel):</span>
+                <span id="valLaudo100">R$ 0,00</span>
+            </div>
+            <div class="breakdown-item">
+                <span>Marketing:</span>
+                <span>R$ 5.800,00</span>
+            </div>
+            <div class="breakdown-item">
+                <span>Comercial:</span>
+                <span>R$ 1.500,00</span>
+            </div>
+            <div class="breakdown-total">
+                <span>Total da Operação:</span>
+                <span id="valTotal100">R$ 0,00</span>
+            </div>
+        </div>
+
+        <div class="input-label"><i>🎯</i> <span>MODELO DE CONTRATAÇÃO</span></div>
+        <select id="pacote" class="neon-input">
+            <option value="retainer">1. Retainer Fee (Exclusividade + 50% OFF em Jurídico e Laudo)</option>
+            <option value="dossie">2. Dossiê (Sem Exclusividade)</option>
+            <option value="marketing">3. Marketing Somente (Subsidiado 50%)</option>
+            <option value="tradicional">4. Venda Tradicional (Zerado)</option>
+        </select>
+
+        <div class="checkbox-group" id="boxParceiro">
+            <input type="checkbox" id="semInvestimento">
+            <label for="semInvestimento"><b>⚡ MODO PARCEIRO (Zero upfront)</b> — Isentar taxa inicial. Operação no risco atrelada aos honorários de performance (8% ou 6%).</label>
+        </div>
+
+        <div class="result-box">
+            <div class="result-title">📡 SEU INVESTIMENTO INICIAL</div>
+            <div class="result-value" id="resultadoFinal">R$ 0,00</div>
+            
+            <div id="breakdownFinal" class="inner-breakdown" style="display: none;">
+                <div class="breakdown-item" style="font-size: 0.7rem;">
+                    <span>Jurídico:</span>
+                    <span id="valJuridicoFinal">R$ 0,00</span>
+                </div>
+                <div class="breakdown-item" style="font-size: 0.7rem;">
+                    <span>Laudo Técnico:</span>
+                    <span id="valLaudoFinal">R$ 0,00</span>
+                </div>
+                <div class="breakdown-item" style="font-size: 0.7rem;">
+                    <span>Marketing:</span>
+                    <span id="valMktFinal">R$ 0,00</span>
+                </div>
+                <div class="breakdown-item" style="font-size: 0.7rem;">
+                    <span>Comercial:</span>
+                    <span id="valComFinal">R$ 0,00</span>
+                </div>
+            </div>
+
+            <span class="result-note" id="notaResultado">Insira o valor do imóvel para simular.</span>
+        </div>
+        <div style="margin-top: 1rem; text-align: center; font-size: 0.6rem; opacity: 0.5;">
+            <span>🔒 simulação paramétrica · inteligência de mercado</span>
+        </div>
+    </div>
+
+    <script>
+        const inputValor = document.getElementById('valorImovel');
+        const selectPacote = document.getElementById('pacote');
+        const checkSemInvestimento = document.getElementById('semInvestimento');
+        
+        const panelHonorarios = document.getElementById('panelHonorarios');
+        const panelCusto100 = document.getElementById('panelCusto100');
+        const breakdownFinal = document.getElementById('breakdownFinal');
+        const boxParceiro = document.getElementById('boxParceiro');
+
+        const elComissao8 = document.getElementById('valComissao8');
+        const elComissao6 = document.getElementById('valComissao6');
+        
+        const elJuridico100 = document.getElementById('valJuridico100');
+        const elLaudo100 = document.getElementById('valLaudo100');
+        const elTotal100 = document.getElementById('valTotal100');
+
+        const elJuridicoFinal = document.getElementById('valJuridicoFinal');
+        const elLaudoFinal = document.getElementById('valLaudoFinal');
+        const elMktFinal = document.getElementById('valMktFinal');
+        const elComFinal = document.getElementById('valComFinal');
+        const divResultado = document.getElementById('resultadoFinal');
+        const notaResultado = document.getElementById('notaResultado');
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function animateResult() {
+            const resultSpan = document.querySelector('.result-value');
+            if(resultSpan) {
+                resultSpan.style.transform = "scale(1.02)";
+                setTimeout(() => { if(resultSpan) resultSpan.style.transform = "scale(1)"; }, 120);
+            }
+        }
+
+        function calcular() {
+            const valorImovel = parseFloat(inputValor.value) || 0;
+            const pacote = selectPacote.value;
+            const semInvestimento = checkSemInvestimento.checked;
+
+            if (valorImovel === 0 || isNaN(valorImovel)) {
+                panelHonorarios.style.display = 'none';
+                panelCusto100.style.display = 'none';
+                breakdownFinal.style.display = 'none';
+                divResultado.innerText = "R$ 0,00";
+                divResultado.style.background = "none";
+                divResultado.style.webkitBackgroundClip = "unset";
+                divResultado.style.color = "#aaa";
+                notaResultado.innerText = "Insira o valor do imóvel para simular.";
+                return;
+            }
+
+            // Honorários (8% e 6%)
+            const comissao8 = valorImovel * 0.08;
+            const comissao6 = valorImovel * 0.06;
+            
+            panelHonorarios.style.display = 'block';
+            elComissao8.innerText = formatCurrency(comissao8);
+            elComissao6.innerText = formatCurrency(comissao6);
+
+            // Base 100%
+            const baseJuridico = valorImovel * 0.005;
+            const baseLaudo = valorImovel * 0.002;
+            const baseMkt = 5800;
+            const baseComercial = 1500;
+            const custoTotal100 = baseJuridico + baseLaudo + baseMkt + baseComercial;
+
+            panelCusto100.style.display = 'block';
+            elJuridico100.innerText = formatCurrency(baseJuridico);
+            elLaudo100.innerText = formatCurrency(baseLaudo);
+            elTotal100.innerText = formatCurrency(custoTotal100);
+
+            // Aplicação das regras por pacote
+            let finalJuridico = 0;
+            let finalLaudo = 0;
+            let finalMkt = 0;
+            let finalCom = 0;
+            let notaAdicional = "";
+
+            if (pacote === 'retainer') {
+                // RETAINER: 50% de desconto em Jurídico e Laudo + 50% em Mkt e Com
+                finalJuridico = baseJuridico * 0.5;
+                finalLaudo = baseLaudo * 0.5;
+                finalMkt = baseMkt * 0.5;
+                finalCom = baseComercial * 0.5;
+                notaAdicional = "🔹 <strong style='color:#d4af37'>EXCLUSIVIDADE GARANTIDA</strong> + <strong style='color:#d4af37'>50% OFF</strong> em Jurídico e Laudo Técnico!";
+            } else if (pacote === 'dossie') {
+                finalJuridico = baseJuridico;
+                finalLaudo = baseLaudo;
+                finalMkt = 0;
+                finalCom = 0;
+                notaAdicional = "📄 Sem exclusividade. Você recebe o material completo e pode comercializar por conta própria.";
+            } else if (pacote === 'marketing') {
+                finalJuridico = 0;
+                finalLaudo = 0;
+                finalMkt = baseMkt * 0.5;
+                finalCom = baseComercial * 0.5;
+                notaAdicional = "🚀 Foco exclusivo em liquidez digital. Subsídio de 50% em Marketing e Comercial.";
+            } else if (pacote === 'tradicional') {
+                finalJuridico = 0;
+                finalLaudo = 0;
+                finalMkt = 0;
+                finalCom = 0;
+                notaAdicional = "📋 Você assume diretamente a comercialização do imóvel sem nosso suporte operacional.";
+            }
+
+            const investimentoFinal = finalJuridico + finalLaudo + finalMkt + finalCom;
+
+            if (semInvestimento) {
+                breakdownFinal.style.display = 'none';
+                divResultado.innerText = "R$ 0,00";
+                divResultado.style.background = "none";
+                divResultado.style.webkitBackgroundClip = "unset";
+                divResultado.style.color = "#f0f0f0";
+                divResultado.style.textShadow = "none";
+                divResultado.parentElement.style.borderColor = "#555";
+                boxParceiro.style.borderLeftColor = "#d4af37";
+                notaResultado.innerHTML = "✨ <strong>MODO PARCEIRO ATIVADO</strong>: Você não paga o custo inicial de estruturação. Assumimos a operação mediante honorários de performance (8% até 45 dias / 6% após 45 dias).";
+            } else {
+                breakdownFinal.style.display = 'block';
+                divResultado.style.background = "linear-gradient(135deg, #ffffff, #d4af37)";
+                divResultado.style.webkitBackgroundClip = "text";
+                divResultado.style.color = "transparent";
+                divResultado.style.textShadow = "0 0 8px rgba(212, 175, 55, 0.3)";
+                divResultado.parentElement.style.borderColor = "#d4af37";
+                boxParceiro.style.borderLeftColor = "#555";
+
+                elJuridicoFinal.innerText = formatCurrency(finalJuridico);
+                elLaudoFinal.innerText = formatCurrency(finalLaudo);
+                elMktFinal.innerText = formatCurrency(finalMkt);
+                elComFinal.innerText = formatCurrency(finalCom);
+                
+                divResultado.innerText = formatCurrency(investimentoFinal);
+
+                if (pacote === 'retainer') {
+                    notaResultado.innerHTML = `🔹 <strong style='color:#d4af37'>RETAINER FEE - GESTÃO EXCLUSIVA</strong><br>${notaAdicional}<br>💎 <strong>Benefício:</strong> Jurídico e Laudo com 50% de desconto + Subsídio de 50% em Marketing e Comercial. Valor dedutível da comissão final.`;
+                } else if (pacote === 'dossie') {
+                    notaResultado.innerHTML = `📄 <strong>DOSSIÊ BLINDADO</strong><br>${notaAdicional}<br>📋 Inclui: Contrato Jurídico (0,5%) + Laudo Técnico (0,2%).`;
+                } else if (pacote === 'marketing') {
+                    notaResultado.innerHTML = `🚀 <strong>PACOTE DE LIQUIDEZ</strong><br>${notaAdicional}<br>📈 Inclui: Gestão de Tráfego + Landing Page Premium.`;
+                } else if (pacote === 'tradicional') {
+                    notaResultado.innerHTML = `📋 <strong>VENDA TRADICIONAL</strong><br>${notaAdicional}<br>⚡ Sem custos de estruturação.`;
+                }
+            }
+        }
+
+        function handleChange() {
+            calcular();
+            animateResult();
+        }
+
+        inputValor.addEventListener('input', handleChange);
+        selectPacote.addEventListener('change', handleChange);
+        checkSemInvestimento.addEventListener('change', function() {
+            handleChange();
+            if(checkSemInvestimento.checked) {
+                boxParceiro.style.borderLeftColor = "#d4af37";
+                boxParceiro.style.background = "rgba(212, 175, 55, 0.08)";
+            } else {
+                boxParceiro.style.borderLeftColor = "#555";
+                boxParceiro.style.background = "rgba(20, 20, 32, 0.7)";
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calcular();
+            animateResult();
+            
+            document.body.addEventListener('mousemove', (e) => {
+                const orb1 = document.querySelector('.glow-orb');
+                const orb2 = document.querySelector('.glow-orb-2');
+                if(orb1 && orb2) {
+                    let x = e.clientX / window.innerWidth;
+                    let y = e.clientY / window.innerHeight;
+                    orb1.style.transform = `translate(${x * 18}px, ${y * 12}px)`;
+                    orb2.style.transform = `translate(${-x * 15}px, ${-y * 10}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
